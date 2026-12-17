@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPT CLIENT FREE</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090e1b;color:#edf3ff;font:15px "Segoe UI",Arial}
+.app{display:flex;min-height:100vh}.side{width:220px;background:#0c1425;border-right:1px solid #243452;padding:22px 14px}
+.logo{font-size:18px;font-weight:800;margin:5px 8px 28px}.logo span{color:#3985ff}
+nav button{display:block;width:100%;padding:12px;border:0;border-radius:9px;background:none;color:#9aaaca;text-align:left;margin:4px 0;cursor:pointer}
+nav button.active,nav button:hover{background:#14213a;color:white}main{padding:32px;max-width:1050px;width:100%;margin:auto}
+h1{font-size:28px;margin:0 0 6px}p{color:#9aaaca;line-height:1.5}.card{background:#101a2d;border:1px solid #243452;border-radius:14px;padding:22px;margin:15px 0}
+.hero{background:linear-gradient(120deg,#142b50,#111b30);padding:28px}.hero h2{margin:0 0 8px}
+.primary{background:#3985ff;color:white;border:0;border-radius:9px;padding:12px 22px;font-weight:700;cursor:pointer}
+.row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #243452}.row:last-child{border:0}
+small{display:block;color:#9aaaca;margin-top:4px}input{accent-color:#3985ff;width:18px;height:18px}
+.page{display:none}.page.active{display:block}.warning{border-left:3px solid #dca34b;background:#241f18;padding:12px;border-radius:6px;color:#f4d7a5}
+</style></head><body><div class="app">
+<aside class="side"><div class="logo">GPT CLIENT <span>FREE</span></div><nav>
+<button class="active" data-page="home">⌂ Главная</button><button data-page="visuals">◈ Визуалы</button><button data-page="opt">⚡ Оптимизация</button><button data-page="build">▦ Build Helper</button><button data-page="settings">⚙ Настройки</button>
+</nav></aside><main>
+<h1 id="title">Главная</h1><p>Твой Minecraft-клиент</p>
+<section id="home" class="page active"><div class="card hero"><h2>GPT CLIENT FREE</h2><p>Отдельное приложение Windows. Версия клиента: 0.4.0</p><button class="primary" id="play">PLAY</button></div>
+<div class="warning">Это первая desktop-сборка оболочки. Установка Minecraft, официальный вход Microsoft и реальный запуск игры пока не подключены. Кнопка PLAY пока сообщает об этом.</div>
+<div class="card"><b>Minecraft Java 1.20.1</b><p>Планируемая версия игры • Fabric</p></div></section>
+<section id="visuals" class="page"><div class="card"><h2>Визуалы</h2>
+<div class="row">FPS HUD <input type="checkbox" data-k="fps"></div><div class="row">Координаты <input type="checkbox" data-k="coords"></div><div class="row">Keystrokes <input type="checkbox" data-k="keys"></div><div class="row">CPS <input type="checkbox" data-k="cps"></div></div></section>
+<section id="opt" class="page"><div class="card"><h2>Оптимизация</h2><div class="row">Низкая графика <input type="checkbox" data-k="low"></div><div class="row">Сокращённые эффекты <input type="checkbox" data-k="effects"></div><p>Это пока настройки интерфейса, игровые оптимизации будут подключены позже.</p></div></section>
+<section id="build" class="page"><div class="card"><h2>Build Helper</h2><div class="row">Building Guide <input type="checkbox" data-k="guide"></div><div class="row">Block Counter <input type="checkbox" data-k="blocks"></div><div class="row">Symmetry <input type="checkbox" data-k="symmetry"></div><div class="row">Layer Guide <input type="checkbox" data-k="layers"></div><p>Пока это переключатели интерфейса, не игровые функции.</p></div></section>
+<section id="settings" class="page"><div class="card"><h2>Настройки</h2><p>Параметры сохраняются в профиле приложения Windows.</p><button class="primary" id="reset">Сбросить настройки</button></div></section>
+</main></div><script>
+const pages={home:"Главная",visuals:"Визуалы",opt:"Оптимизация",build:"Build Helper",settings:"Настройки"};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,.page").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.page).classList.add("active");document.getElementById("title").textContent=pages[b.dataset.page]});
+(async()=>{const s=await window.gptClient.loadSettings();document.querySelectorAll("[data-k]").forEach(x=>{x.checked=!!s[x.dataset.k];x.onchange=save})})();
+async function save(){const s={};document.querySelectorAll("[data-k]").forEach(x=>s[x.dataset.k]=x.checked);await window.gptClient.saveSettings(s)}
+document.getElementById("reset").onclick=async()=>{document.querySelectorAll("[data-k]").forEach(x=>x.checked=false);await save();alert("Настройки сброшены")};
+document.getElementById("play").onclick=()=>alert("Запуск Minecraft ещё не подключён. Это первая сборка приложения.");
+</script></body></html>
